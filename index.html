@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean, responsive BMI calculator built with HTML, CSS and JavaScript.">
+  <title>BMI Calculator | Health Metrics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="page-shell">
+    <nav class="topbar" aria-label="Main">
+      <a class="brand" href="#" aria-label="Health Metrics home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>health<span class="brand-light">metrics</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> Simple wellness tool</span>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> KNOW YOUR NUMBERS</div>
+      <h1>A clearer picture<br>starts <span>here.</span></h1>
+      <p class="intro">Enter your measurements to calculate your Body Mass Index (BMI) in seconds.</p>
+    </section>
+
+    <section class="calculator-card" aria-labelledby="calculator-title">
+      <div class="card-heading">
+        <div>
+          <p class="section-kicker">BMI CALCULATOR</p>
+          <h2 id="calculator-title">Your measurements</h2>
+        </div>
+        <div class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 19V5m0 14h16M8 15v-3m4 3V8m4 7v-5m4 5V6" stroke="currentColor" stroke-width="1.7"
+              stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <form id="bmi-form" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="weight">Weight <span>(kg)</span></label>
+            <div class="input-wrap">
+              <input id="weight" name="weight" type="number" min="0.1" step="any" placeholder="e.g. 70"
+                inputmode="decimal" autocomplete="off">
+              <span class="unit">KG</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="height">Height <span>(cm)</span></label>
+            <div class="input-wrap">
+              <input id="height" name="height" type="number" min="0.1" step="any" placeholder="e.g. 175"
+                inputmode="decimal" autocomplete="off">
+              <span class="unit">CM</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="error-message" id="error-message" role="alert" aria-live="polite"></p>
+        <div class="button-row">
+          <button class="calculate-btn" type="submit">
+            Calculate BMI
+            <span aria-hidden="true">↗</span>
+          </button>
+          <button class="reset-btn" type="reset">Reset</button>
+        </div>
+      </form>
+
+      <section class="result-panel" id="result-panel" aria-live="polite" hidden>
+        <div class="result-topline">
+          <span class="section-kicker">YOUR RESULT</span>
+          <span class="result-status" id="result-status">CALCULATED</span>
+        </div>
+        <div class="result-main">
+          <div>
+            <p class="result-label">Your BMI</p>
+            <p class="result-number" id="bmi-value">—</p>
+          </div>
+          <div class="category-chip" id="bmi-category">Normal</div>
+        </div>
+        <div class="scale" aria-label="BMI category scale">
+          <span class="scale-segment under"></span><span class="scale-segment normal"></span><span
+            class="scale-segment over"></span><span class="scale-segment obese"></span>
+        </div>
+        <div class="scale-labels"><span>Underweight</span><span>Normal</span><span>Overweight</span><span>Obese</span>
+        </div>
+      </section>
+
+      <p class="privacy-note"><span aria-hidden="true">✦</span> Your measurements are calculated in your browser and are
+        not stored.</p>
+    </section>
+
+    <aside class="info-note">
+      <span class="info-icon" aria-hidden="true">i</span>
+      <p><strong>A helpful note</strong> BMI is a general screening measure, not a diagnosis. These categories are adult
+        reference ranges and are not appropriate for assessing children or teenagers. For personal health questions,
+        speak with a qualified healthcare professional.</p>
+    </aside>
+
+    <footer>
+      <span>© 2026 Health Metrics</span>
+      <span>Made with care <span class="footer-heart">✦</span></span>
+    </footer>
+  </main>
+</body>
+
+</html>
